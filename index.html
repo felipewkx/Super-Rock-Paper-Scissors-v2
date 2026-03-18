@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Super Rock Paper Scissors v2</title>
+  <style>
+    /* ====== BODY STYLING ====== */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1f1c2c, #928dab);
+      color: #fff;
+      text-align: center;
+      padding: 50px;
+    }
+
+    h1, h2 {
+      text-shadow: 2px 2px 8px #000;
+    }
+
+    /* ====== BUTTONS ====== */
+    button {
+      background-color: #ff6f61;
+      border: none;
+      color: #fff;
+      padding: 15px 30px;
+      margin: 10px;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s, background-color 0.3s, box-shadow 0.2s;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    button:hover {
+      transform: translateY(-5px);
+      background-color: #ff3b2e;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+    }
+
+    /* ====== RESULT TEXT ====== */
+    #result {
+      font-size: 24px;
+      font-weight: bold;
+      margin-top: 20px;
+      text-shadow: 1px 1px 5px #000;
+      animation: pop 0.3s ease-out;
+    }
+
+    #choices {
+      margin-top: 10px;
+      font-size: 18px;
+      color: #f0f0f0;
+    }
+
+    /* ====== POP ANIMATION ====== */
+    @keyframes pop {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* ====== SIGNATURE ====== */
+    footer {
+      margin-top: 50px;
+      font-size: 14px;
+      color: #ddd;
+      text-shadow: 1px 1px 2px #000;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎮 Super Rock Paper Scissors v2</h1>
+  <h2>Choose your move!</h2>
+
+  <div>
+    <button onclick="play('Rock')">✊ Rock</button>
+    <button onclick="play('Paper')">✋ Paper</button>
+    <button onclick="play('Scissors')">✌️ Scissors</button>
+  </div>
+
+  <p id="result"></p>
+  <p id="choices"></p>
+
+  <footer>by: Felipe W.</footer>
+
+  <script>
+    function play(userChoice) {
+      const options = ["Rock", "Paper", "Scissors"];
+      const computerChoice = options[Math.floor(Math.random() * 3)];
+      let outcome = "";
+
+      if (userChoice === computerChoice) {
+        outcome = "Tie 🤝";
+      } else if (
+        (userChoice === "Rock" && computerChoice === "Scissors") ||
+        (userChoice === "Paper" && computerChoice === "Rock") ||
+        (userChoice === "Scissors" && computerChoice === "Paper")
+      ) {
+        outcome = "You win! 🎉";
+      } else {
+        outcome = "You lose 😢";
+      }
+
+      const resultEl = document.getElementById("result");
+      resultEl.textContent = outcome;
+
+      const choicesEl = document.getElementById("choices");
+      choicesEl.textContent = "You: " + userChoice + " | Computer: " + computerChoice;
+
+      // Trigger pop animation
+      resultEl.style.animation = "none";
+      void resultEl.offsetWidth; // restart animation
+      resultEl.style.animation = "pop 0.3s ease-out";
+    }
+  </script>
+
+</body>
+</html>
